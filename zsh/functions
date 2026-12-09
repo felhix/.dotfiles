@@ -16,3 +16,16 @@ function fs() {
 function mkcdir() {
   mkdir -p -- "$1" && cd -P -- "$1"
 }
+
+# Edit ~/.zshrc.local: VS Code when available, nano over plain SSH (terminal-native mouse select/copy)
+function alias-local() {
+  if [[ "$TERM_PROGRAM" == "vscode" ]] && command -v code &>/dev/null; then
+    code ~/.zshrc.local
+  elif [[ -z "$SSH_CONNECTION" && "$OSTYPE" == darwin* ]]; then
+    open -a "Visual Studio Code" ~/.zshrc.local
+  elif [[ -z "$SSH_CONNECTION" ]] && command -v code &>/dev/null; then
+    code ~/.zshrc.local
+  else
+    nano ~/.zshrc.local && source ~/.zshrc.local
+  fi
+}
